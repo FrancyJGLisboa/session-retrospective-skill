@@ -36,12 +36,14 @@ git clone https://github.com/FrancyJGLisboa/session-retrospective-skill.git \
 
 ### GitHub Copilot (VS Code)
 
-Copy the prompt file into your project:
+Copy the prompt file and its references into your project:
 
 ```bash
-mkdir -p .github/prompts
+mkdir -p .github/prompts/references
 curl -o .github/prompts/what-did-you-do-to-solve-this.prompt.md \
   https://raw.githubusercontent.com/FrancyJGLisboa/session-retrospective-skill/main/copilot/what-did-you-do-to-solve-this.prompt.md
+curl -o .github/prompts/references/sop-output-template.md \
+  https://raw.githubusercontent.com/FrancyJGLisboa/session-retrospective-skill/main/copilot/references/sop-output-template.md
 ```
 
 Then in VS Code Copilot Chat, reference it with `#what-did-you-do-to-solve-this`.
@@ -83,9 +85,11 @@ A markdown SOP file (`sop-<slugified-problem>.md`) saved to your project's `docs
 session-retrospective-skill/
 ├── SKILL.md                                        # Claude Code skill
 ├── references/
-│   └── sop-output-template.md                      # SOP template (used by Claude Code)
+│   └── sop-output-template.md                      # SOP template (shared)
 ├── copilot/
-│   └── what-did-you-do-to-solve-this.prompt.md     # GitHub Copilot prompt file
+│   ├── what-did-you-do-to-solve-this.prompt.md     # GitHub Copilot prompt file
+│   └── references/
+│       └── sop-output-template.md                  # SOP template (for Copilot)
 ├── install.sh                                      # Cross-platform installer
 └── README.md
 ```

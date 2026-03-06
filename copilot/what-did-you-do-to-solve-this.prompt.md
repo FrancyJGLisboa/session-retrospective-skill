@@ -49,68 +49,15 @@ Include the symptom that made the wrong approach tempting, so future solvers und
 
 Write the direct path from problem to solution as if the solver had perfect knowledge from the start. This is the "if I had to do it again" version — no dead ends, no backtracking. Every step must be concrete and verifiable.
 
-## Output Format
+## Output Instructions
 
-Save the output as `sop-<slugified-problem>.md` in the `docs/` directory if it exists, or in the project root otherwise. Use this structure:
-
-```markdown
----
-title: "SOP: <descriptive title>"
-date: <YYYY-MM-DD>
-project: <project name or repo>
-task_type: <debugging | feature | refactoring | configuration | deployment | investigation>
----
-
-# SOP: <descriptive title>
-
-## TL;DR
-<!-- One sentence: problem + what solved it -->
-
-## Problem Statement
-**What:** <!-- Brief description -->
-**Where:** <!-- File paths, services, components -->
-**Symptoms:**
-\`\`\`
-<exact error output>
-\`\`\`
-**Environment:** <!-- OS, language, framework versions -->
-
-## Approaches Attempted
-### Attempt N: <short description>
-- **What was tried:** <!-- specific action -->
-- **Outcome:** `FAILED` | `PARTIAL` | `SUCCEEDED`
-- **Why it failed/partially worked:** <!-- root cause -->
-- **Key evidence:**
-\`\`\`
-<relevant output>
-\`\`\`
-
-## Decision Points & Rationale
-| # | Situation | Options Considered | Decision | Why |
-|---|-----------|-------------------|----------|-----|
-
-## Anti-Patterns
-- **Do NOT** <action> — **Because** <reason>. The temptation is <why>, but <why it fails>.
-
-## Step-by-Step Procedure
-> The clean path from problem to solution. No dead ends.
-
-### Prerequisites
-- [ ] <!-- required before starting -->
-
-### Steps
-1. **<action verb> <what>**
-   \`\`\`
-   <exact command or code>
-   \`\`\`
-   **Verify:** <!-- how to confirm -->
-
-## Definition of Done
-- [ ] <!-- success criterion -->
-
-## Lessons Learned
-1. **<principle>** — <why it matters broadly>
-```
+1. Read the SOP template at `references/sop-output-template.md` (relative to this prompt file's directory)
+2. Fill in every section of the template based on the retrospection above
+3. Generate a slug from the problem description (e.g., `fix-docker-build-failing-on-m1`)
+4. Save the file as `sop-<slug>.md` in:
+   - `docs/` directory if it exists in the project root
+   - Project root otherwise
+5. Tell the user where the file was saved and give a brief summary
 
 ## Writing Rules
 

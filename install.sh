@@ -28,18 +28,15 @@ install_claude_code() {
 }
 
 install_copilot() {
-    local target
-    # Try project-level first, fall back to user-level
-    if [ -d ".github" ] || [ -d "$(git rev-parse --show-toplevel 2>/dev/null)/.github" ]; then
-        local root
-        root="$(git rev-parse --show-toplevel 2>/dev/null || echo ".")"
-        target="$root/.github/prompts"
-    else
-        target=".github/prompts"
-    fi
-    mkdir -p "$target"
+    local root
+    root="$(git rev-parse --show-toplevel 2>/dev/null || echo ".")"
+    local target="$root/.github/prompts"
+    mkdir -p "$target/references"
     cp "$REPO_DIR/copilot/what-did-you-do-to-solve-this.prompt.md" "$target/what-did-you-do-to-solve-this.prompt.md"
-    echo -e "${GREEN}GitHub Copilot${NC}: Installed to $target/what-did-you-do-to-solve-this.prompt.md"
+    cp "$REPO_DIR/copilot/references/sop-output-template.md" "$target/references/sop-output-template.md"
+    echo -e "${GREEN}GitHub Copilot${NC}: Installed to $target/"
+    echo -e "${DIM}  what-did-you-do-to-solve-this.prompt.md${NC}"
+    echo -e "${DIM}  references/sop-output-template.md${NC}"
     echo -e "${DIM}  Use in VS Code: open Copilot Chat > type #what-did-you-do-to-solve-this${NC}"
     installed=1
 }
